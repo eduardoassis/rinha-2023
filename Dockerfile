@@ -22,17 +22,17 @@ COPY --from=build /app/target/rinha-api.jar app.jar
 # Expõe porta 8080
 EXPOSE 8080
 
-# Configurações da JVM otimizadas para baixa memória
-# -Xmx450m: heap máximo (deixa ~62MB para metaspace e overhead)
-# -XX:+UseZGC: Garbage collector de baixa latência
-# -XX:MaxGCPauseMillis=100: máximo de pausa do GC
-# -XX:+TieredCompilation: compilação em camadas
-# -XX:TieredStopAtLevel=1: para startup mais rápido
+# Configurações da JVM otimizadas para performance
+# -Xmx420m -Xms420m: heap fixo para evitar resize
+# -XX:+UseG1GC: G1 GC para melhor throughput
+# -XX:MaxGCPauseMillis=50: pausas menores
+# -XX:+UseStringDeduplication: reduz uso de memória
 ENTRYPOINT ["java", \
-    "-Xmx450m", \
-    "-XX:+UseZGC", \
-    "-XX:MaxGCPauseMillis=100", \
-    "-XX:+TieredCompilation", \
-    "-XX:TieredStopAtLevel=1", \
+    "-Xmx420m", \
+    "-Xms420m", \
+    "-XX:+UseG1GC", \
+    "-XX:MaxGCPauseMillis=50", \
+    "-XX:+UseStringDeduplication", \
+    "-Djava.security.egd=file:/dev/./urandom", \
     "-jar", \
     "app.jar"]

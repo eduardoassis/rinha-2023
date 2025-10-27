@@ -8,11 +8,11 @@ spring:
     username: ${DB_USER:rinha}
     password: ${DB_PASSWORD:rinha}
     pool:
-      initial-size: 10
-      max-size: 50
-      max-idle-time: 30m
-      max-acquire-time: 3s
-      max-create-connection-time: 3s
+      initial-size: 40
+      max-size: 120
+      max-idle-time: 10m
+      max-acquire-time: 10s
+      max-create-connection-time: 10s
 
   # Jackson JSON Configuration
   jackson:
@@ -25,10 +25,14 @@ server:
   port: ${SERVER_PORT:8080}
   shutdown: graceful
 
-# Logging Configuration (mínimo para performance)
+# Redis Configuration
+redis:
+  host: ${REDIS_HOST:redis}
+  port: ${REDIS_PORT:6379}
+
+# Logging Configuration (desabilitado para máxima performance)
 logging:
   level:
-    root: WARN
-    com.rinha: INFO
-  pattern:
-    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+    root: OFF
+    com.rinha: OFF
+    org.springframework: OFF

@@ -52,6 +52,16 @@ public class PessoaController {
                 .collectList()
                 .map(ResponseEntity::ok);
     }
+}
+
+@RestController
+class ContagemController {
+
+    private final PessoaService service;
+
+    public ContagemController(PessoaService service) {
+        this.service = service;
+    }
 
     @GetMapping("/contagem-pessoas")
     public Mono<String> contagem() {

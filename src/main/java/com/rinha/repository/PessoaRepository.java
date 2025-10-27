@@ -13,13 +13,13 @@ import java.util.UUID;
 public interface PessoaRepository extends R2dbcRepository<Pessoa, UUID> {
 
     /**
-     * Busca pessoas usando o campo gerado busca_trgm (apelido + nome + stack)
-     * ILIKE para case-insensitive search
+     * Busca pessoas usando coluna busca_trgm generated
+     * Usa índice GIST otimizado com SIGLEN=64
      * LIMIT 50 conforme especificação
      */
     @Query("SELECT id, apelido, nome, nascimento, stack " +
            "FROM pessoas " +
-           "WHERE busca_trgm ILIKE '%' || :termo || '%' " +
+           "WHERE busca_trgm LIKE '%' || LOWER(:termo) || '%' " +
            "LIMIT 50")
     Flux<Pessoa> buscarPorTermo(String termo);
 

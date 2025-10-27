@@ -4,7 +4,6 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.Table;
 
-import java.time.LocalDate;
 import java.util.UUID;
 
 @Table("pessoas")
@@ -20,16 +19,16 @@ public class Pessoa {
     private String nome;
 
     @Column("nascimento")
-    private LocalDate nascimento;
+    private String nascimento;
 
     @Column("stack")
-    private String[] stack;
+    private String stack;
 
     // Construtores
     public Pessoa() {
     }
 
-    public Pessoa(UUID id, String apelido, String nome, LocalDate nascimento, String[] stack) {
+    public Pessoa(UUID id, String apelido, String nome, String nascimento, String stack) {
         this.id = id;
         this.apelido = apelido;
         this.nome = nome;
@@ -62,19 +61,19 @@ public class Pessoa {
         this.nome = nome;
     }
 
-    public LocalDate getNascimento() {
+    public String getNascimento() {
         return nascimento;
     }
 
-    public void setNascimento(LocalDate nascimento) {
+    public void setNascimento(String nascimento) {
         this.nascimento = nascimento;
     }
 
-    public String[] getStack() {
+    public String getStack() {
         return stack;
     }
 
-    public void setStack(String[] stack) {
+    public void setStack(String stack) {
         this.stack = stack;
     }
 }

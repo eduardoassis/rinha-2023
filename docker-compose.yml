@@ -1,0 +1,93 @@
+version: '3.5'
+
+services:
+  db:
+    image: postgres:16-alpine
+    hostname: db
+    environment:
+      POSTGRES_DB: rinha
+      POSTGRES_USER: rinha
+      POSTGRES_PASSWORD: rinha
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./db/postgresql.conf:/etc/postgresql/postgresql.conf
+    ports:
+      - "5432:5432"
+    command: postgres -c config_file=/etc/postgresql/postgresql.conf
+    deploy:
+      resources:
+        limits:
+          cpus: '0.8'
+          memory: '1.4GB'
+
+  redis:
+    image: redis:7-alpine
+    hostname: redis
+    command: redis-server --save "" --appendonly no --maxclients 20000
+    deploy:
+      resources:
+        limits:
+          cpus: '0.2'
+          memory: '0.5GB'
+
+  api1:
+    image: eduardoassis/rinha-api:latest
+    hostname: api1
+    depends_on:
+      - db
+      - redis
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: rinha
+      DB_USER: rinha
+      DB_PASSWORD: rinha
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      SERVER_PORT: 8080
+    expose:
+      - "8080"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.35'
+          memory: '0.55GB'
+
+  api2:
+    image: eduardoassis/rinha-api:latest
+    hostname: api2
+    depends_on:
+      - db
+      - redis
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: rinha
+      DB_USER: rinha
+      DB_PASSWORD: rinha
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      SERVER_PORT: 8080
+    expose:
+      - "8080"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.35'
+          memory: '0.55GB'
+
+  nginx:
+    image: nginx:alpine
+    hostname: nginx
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - api1
+      - api2
+    ports:
+      - "9999:9999"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.15'
+          memory: '0.5GB'
